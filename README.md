@@ -9,7 +9,7 @@
 [![DevSecOps](https://img.shields.io/badge/DevSecOps-Shift--Left%20Security-success?style=for-the-badge)](#devsecops--security-best-practices)
 
 > **Curated & Maintained by**: [Gunjan Kumar Gaurav](https://github.com/gunjankumargaurav7350)  
-> **Role**: Senior Cloud & DevSecOps Consultant | Azure Solutions Architect Expert (AZ-305, AZ-104)  
+> **Role**: Cloud and DevOps Engineer | Azure Solutions Architect Expert (AZ-305, AZ-104)  
 > **Repository Purpose**: End-to-end production playbooks, hands-on architectural code, command cheat sheets, and security benchmarks across Linux, Azure, Terraform, Docker, Kubernetes, and AIOps.
 
 ---
@@ -202,7 +202,7 @@ ACA environments use `zone_redundancy_enabled`, which spreads workloads across A
 ## 👤 Author & Lead Maintainer
 
 **Gunjan Kumar Gaurav**  
-Senior Cloud & DevSecOps Consultant  
+Cloud and DevOps Engineer  
 - 💼 [LinkedIn Profile](https://www.linkedin.com/in/gunjan-gaurav)  
 - 🐙 [GitHub Profile](https://github.com/gunjankumargaurav7350)  
 - 📧 [Email](mailto:gunjankumargaurav7@gmail.com)  
