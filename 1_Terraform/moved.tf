@@ -17,13 +17,13 @@
 
 variable "temp" {
   default = {
-    "rg"  = {name: "rg", location:"centralindia"}
-    "rg1" = {name: "rg1", location:"centralindia"}
-    "rg2" = {name: "rg2", location:"centralindia"}
-    "rg3" = {name: "rg3", location:"centralindia"}
+    "rg"  = { name : "rg", location : "centralindia" }
+    "rg1" = { name : "rg1", location : "centralindia" }
+    "rg2" = { name : "rg2", location : "centralindia" }
+    "rg3" = { name : "rg3", location : "centralindia" }
   }
 }
-resource "azurerm_resource_group" "resource_group" {
+resource "azurerm_resource_group" "resource_group_moved" {
   for_each = var.temp
   name     = each.value.name
   location = each.value.location

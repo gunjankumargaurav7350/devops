@@ -72,7 +72,7 @@ variable "rg-name-map" {
   }
 }
 resource "azurerm_resource_group" "name-map" {
-  name = var.rg-name-map.rg_name
+  name     = var.rg-name-map.rg_name
   location = var.rg-name-map.location
 }
 

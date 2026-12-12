@@ -9,10 +9,10 @@ resource "azurerm_storage_account" "storage_account" {
 
 variable "storage_account_reference" {
   type = map(object({
-    storage_account_name              = string
-    storage_account_access_tier       = string
-    storage_account_replication_type  = string
-    rg_key                            = string
+    storage_account_name             = string
+    storage_account_access_tier      = string
+    storage_account_replication_type = string
+    rg_key                           = string
   }))
 }
 
@@ -23,5 +23,5 @@ variable "resource_group_reference" {
   }))
 }
 output "storage_account_output" {
-  value = { for k, stg in azurerm_storage_account.storage_account : k => stg  }
+  value = { for k, stg in azurerm_storage_account.storage_account : k => stg }
 }

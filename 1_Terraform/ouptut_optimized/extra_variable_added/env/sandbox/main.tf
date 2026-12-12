@@ -14,10 +14,10 @@ variable "resource_group_map" {}
 
 variable "storage_account_map" {
   type = map(object({
-    storage_account_name              = string
-    storage_account_access_tier       = string
-    storage_account_replication_type  = string
-    rg_key                            = string
+    storage_account_name             = string
+    storage_account_access_tier      = string
+    storage_account_replication_type = string
+    rg_key                           = string
   }))
 }
 
@@ -30,6 +30,6 @@ output "resource_group_test" {
   value = module.rg.resource_group_output
 }
 output "storage_account_test" {
-  value = module.stg.storage_account_output
+  value     = module.stg.storage_account_output
   sensitive = true
 }

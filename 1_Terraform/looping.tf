@@ -5,8 +5,7 @@
 # no flexibikity in deletion also, may need to delete all the resources
 
 #---------------------------start of Count loop
-#COUNT meta_argument and count.index object
-resource "azurerm_resource_group" "resource_group" {
+resource "azurerm_resource_group" "resource_group_count_1" {
   count    = 4
   name     = count.index #iterator
   location = "central india"
@@ -14,7 +13,7 @@ resource "azurerm_resource_group" "resource_group" {
 
 
 #COUNT meta_argument demonstration with String Interpolation (concatination)
-resource "azurerm_resource_group" "resource_group" {
+resource "azurerm_resource_group" "resource_group_count_2" {
   count    = 2
   name     = "rg-prod-${count.index}" #String Interpolation
   location = "central india"
@@ -26,7 +25,7 @@ variable "list-of-rg" {
   default = ["rg-prod-001", "rg-dev-001", "rg-sandbox-001"]
 }
 #COUNT meta_argument with variable of type list and accessing list element
-resource "azurerm_resource_group" "resource_group" {
+resource "azurerm_resource_group" "resource_group_count_3" {
   count    = 3
   name     = var.list-of-rg[0] #String Interpolation
   location = "central india"
@@ -34,7 +33,7 @@ resource "azurerm_resource_group" "resource_group" {
 
 
 #COUNT meta_argument with variable of type list + length function for dynamic execution
-resource "azurerm_resource_group" "resource_group" {
+resource "azurerm_resource_group" "resource_group_count_4" {
   count    = 3
   name     = var.list-of-rg[count.index] #String Interpolation
   location = "central india"
@@ -42,7 +41,7 @@ resource "azurerm_resource_group" "resource_group" {
 
 
 #COUNT meta_argument with variable of type list + length function for dynamic execution
-resource "azurerm_resource_group" "resource_group" {
+resource "azurerm_resource_group" "resource_group_count_5" {
   count    = length(var.list-of-rg)
   name     = var.list-of-rg[count.index] #String Interpolation
   location = "central india"
@@ -83,15 +82,15 @@ resource "azurerm_resource_group" "resource_group_2" {
 }
 
 #map with 2 maps inside it  and used with for each to create 2 resource groups
-resource "azurerm_resource_group" "resource_group_1" {
+resource "azurerm_resource_group" "resource_group_each_map" {
   for_each = {
     rg1 = {
       resource_group_name = "gkg"
-      loc   = "west us"
+      loc                 = "west us"
     },
     rg2 = {
       resource_group_name = "mehdi-bhai"
-      loc   = "central india"
+      loc                 = "central india"
     }
   }
   name     = each.value.resource_group_name
