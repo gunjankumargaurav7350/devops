@@ -29,6 +29,13 @@ jobs:
           terraform -chdir=1_Terraform init -backend=false
           terraform -chdir=1_Terraform validate
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Engineering Journal
+        run: node 6_Engineering_Journal/scripts/verify-notes.js
+
   security:
     name: Security Scan
     runs-on: ubuntu-latest

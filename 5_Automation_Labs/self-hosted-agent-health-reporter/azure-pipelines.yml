@@ -1,0 +1,12 @@
+trigger:
+  branches:
+    include: [main]
+pool:
+  vmImage: 'ubuntu-latest'
+steps:
+  - script: |
+      bash -n scripts/agent-disk-check.sh
+      bash scripts/agent-disk-check.sh 80
+    displayName: Linux Runner Disk Report
+  - pwsh: ./scripts/Get-AgentHealthReport.ps1 -DryRun
+    displayName: PowerShell Agent Health Report

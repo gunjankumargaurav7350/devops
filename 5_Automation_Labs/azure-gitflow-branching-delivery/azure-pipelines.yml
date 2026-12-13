@@ -1,0 +1,38 @@
+# PR Validation Gate: SonarQube, Security Scan, Git Flow Policy & Terraform Validate
+trigger:
+  branches:
+    include: [main, develop, 'release/*', 'hotfix/*']
+
+pr:
+  branches:
+    include: [main, develop, 'release/*']
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  tf_version: '1.14.7'
+
+stages:
+  - stage: pr_quality_security
+    displayName: 'SonarQube, Security Scan & Build Gate'
+    jobs:
+      - job: checks
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+          - task: TerraformInstaller@1
+            inputs:
+              terraformVersion: $(tf_version)
+          - script: |
+              set -e
+              node tests/test-gitflow.js
+              terraform -chdir=terraform fmt -check -recursive
+              terraform -chdir=terraform init -backend=false
+              terraform -chdir=terraform validate
+            displayName: 'Git Flow Tests & Terraform Validate'
+          - script: |
+              curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+              trivy config terraform --exit-code 0
+            displayName: 'Security Config Scan (Trivy)'

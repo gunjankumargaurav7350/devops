@@ -1,0 +1,21 @@
+name: Self-Hosted Agent Health Report
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  health_check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Disk & Host Check (Dry-Run)
+        shell: pwsh
+        run: |
+          bash -n scripts/agent-disk-check.sh
+          bash scripts/agent-disk-check.sh 80
+          ./scripts/Get-AgentHealthReport.ps1 -DryRun

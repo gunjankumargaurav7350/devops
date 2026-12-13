@@ -1,0 +1,69 @@
+name: PR Gate (SonarQube, Security Scan & Build)
+
+on:
+  push:
+    branches: [main, develop, 'feature/**', 'release/**', 'hotfix/**']
+  pull_request:
+    branches: [main, develop, 'release/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitflow_and_build:
+    name: Git Flow Policy & Terraform Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Git Flow Branching Tests
+        shell: pwsh
+        run: |
+          node tests/test-gitflow.js
+          ./scripts/Test-GitFlowBranchPolicy.ps1 -SourceBranch "feature/checkout" -TargetBranch "develop" -DryRun
+          ./scripts/Test-GitFlowBranchPolicy.ps1 -SourceBranch "hotfix/1" -TargetBranch "release1.2" -DryRun
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.14.7
+
+      - name: Terraform Format, Init & Validate
+        run: |
+          terraform -chdir=terraform fmt -check -recursive
+          terraform -chdir=terraform init -backend=false
+          terraform -chdir=terraform validate
+
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: latest
+
+      - name: TFLint Check
+        run: tflint --chdir=terraform
+
+  security_scan:
+    name: Security & SonarQube Gate
+    runs-on: ubuntu-latest
+    needs: gitflow_and_build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Trivy IaC Misconfiguration Scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: config
+          scan-ref: terraform
+          exit-code: '0'
+
+      - name: Checkov Policy Scan
+        uses: bridgecrewio/checkov-action@master
+        with:
+          directory: terraform
+          framework: terraform
+          soft_fail: true

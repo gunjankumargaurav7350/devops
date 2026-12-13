@@ -1,0 +1,6 @@
+[
+  { "pipeline": "azure-landing-zone", "branch": "main", "conclusion": "success", "durationMinutes": 6.5 },
+  { "pipeline": "devsecops-pr-gate", "branch": "main", "conclusion": "success", "durationMinutes": 3.5 },
+  { "pipeline": "aks-gitops-deploy", "branch": "feat/ingress", "conclusion": "failure", "durationMinutes": 5.0 },
+  { "pipeline": "finops-infracost", "branch": "main", "conclusion": "success", "durationMinutes": 2.0 }
+]

@@ -1,0 +1,16 @@
+name: Azure DevOps RBAC Automation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate_rbac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate RBAC Matrix & Dry-Run Sync
+        shell: pwsh
+        run: ./scripts/Sync-AzDoRbac.ps1 -MatrixPath config/rbac-matrix.example.json -DryRun

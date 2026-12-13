@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" width="980" height="310" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="980" height="310" rx="12" fill="#0f172a"/>
+  <text x="40" y="42" fill="#f8fafc" font-size="18" font-weight="700">End-to-End 10-Stage Monolithic Application CI/CD Blueprint</text>
+  <text x="40" y="64" fill="#94a3b8" font-size="12">Monolithic Application Delivery Pipeline  |  Azure DevOps &amp; GitHub Actions  |  Modular Terraform</text>
+  <rect x="41" y="105" width="162" height="88" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="122" y="131" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="700">1-3 BUILD</text>
+  <text x="122" y="153" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Git + SAST + Tag</text>
+  <text x="122" y="173" text-anchor="middle" fill="#94a3b8" font-size="10.5">Sonar/Cx/BD -&gt; Feed</text>
+  <line x1="203" y1="149" x2="225" y2="149" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="225" y="105" width="162" height="88" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="306" y="131" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="700">4-5 DEV</text>
+  <text x="306" y="153" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Dev + Promo Gate</text>
+  <text x="306" y="173" text-anchor="middle" fill="#94a3b8" font-size="10.5">Deploy + Approval</text>
+  <line x1="387" y1="149" x2="409" y2="149" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="409" y="105" width="162" height="88" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="490" y="131" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="700">6-7 QA</text>
+  <text x="490" y="153" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">QA + Func Tests</text>
+  <text x="490" y="173" text-anchor="middle" fill="#94a3b8" font-size="10.5">Staging + JUnit 100%</text>
+  <line x1="571" y1="149" x2="593" y2="149" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="593" y="105" width="162" height="88" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="674" y="131" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="700">8-9 PROD</text>
+  <text x="674" y="153" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">CAB + Blue/Green</text>
+  <text x="674" y="173" text-anchor="middle" fill="#94a3b8" font-size="10.5">Sign-off + Cutover</text>
+  <line x1="755" y1="149" x2="777" y2="149" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="777" y="105" width="162" height="88" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="858" y="131" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="700">10 REPORT</text>
+  <text x="858" y="153" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Leadership Mail</text>
+  <text x="858" y="173" text-anchor="middle" fill="#94a3b8" font-size="10.5">HTML Release Digest</text>
+  <rect x="40" y="226" width="900" height="54" rx="8" fill="#0b1220" stroke="#334155" stroke-width="1.5"/>
+  <text x="490" y="248" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">Parent-Child Terraform (for_each = var.environments)</text>
+  <text x="490" y="267" text-anchor="middle" fill="#cbd5e1" font-size="11">modules/resource_group  -&gt;  modules/network  -&gt;  modules/linux_vm (Standard_D2s_v4, Ubuntu 22.04 Gen2) + Domain Add-ons</text>
+</svg>

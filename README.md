@@ -24,7 +24,13 @@
 | **[2_Docker](./2_Docker)** | **Containerization** | Container Lifecycle, Dockerfile Optimization, Container Hardening, Image Scans. |
 | **[3_Kubernetes](./3_Kubernetes)** | **Cloud-Native K8s** | Pod Specs, Inter-Pod Communication, Ephemeral Storage, Declarative YAML Architecture. |
 | **[AIOps](./AIOps)** | **AI-Augmented Cloud** | FastMCP, Gemini CLI Integration, Autonomous SRE Workflows & Troubleshooting. |
+| **[4_Enterprise_Blueprints](./4_Enterprise_Blueprints)** | **18 Enterprise Blueprints** | Azure Landing Zone, Hub-Spoke, DevSecOps, FinOps, Zero-Trust, Observability & SRE Agents. |
+| **[5_Automation_Labs](./5_Automation_Labs)** | **34 Automation & CI/CD Labs** | 11 Monolithic App CI/CD Stages, GitFlow, State Unlock, TFLint, Infracost, Backstage IDP. |
+| **[6_Engineering_Journal](./6_Engineering_Journal)** | **2026 Engineering Log** | Monthly DevOps journals + 3x daily automated workflow (`daily-traffic.yml`). |
+| **[docs/](./docs)** | **Monorepo Architecture** | [`HLD.md`](./docs/HLD.md), [`LLD.md`](./docs/LLD.md), and [Architecture Diagram](./docs/architecture-monorepo-flow.svg). |
 | **[DevSecOps Framework](#devsecops--security-best-practices)** | **Security & Compliance** | Shift-Left Quality Gates (SAST, DAST, SCA, IaC), Secret Governance, CIS Benchmarks. |
+
+![Unified Monorepo Architecture](./docs/architecture-monorepo-flow.svg)
 
 ---
 
@@ -196,6 +202,20 @@ ACA environments use `zone_redundancy_enabled`, which spreads workloads across A
 
 
 ### Deploy
+
+---
+
+## 📦 Consolidated Projects & Labs Directory
+
+### 1. Enterprise Blueprints (`4_Enterprise_Blueprints/` — 18 Projects)
+`Azure-Landing-Zone-Terraform` · `azure-devops-enterprise-landing-zone` · `azure-terraform-enterprise-modules` · `terraform-azure-modules` · `azure-devsecops-pipeline` · `devsecops-pipeline-framework` · `enterprise-azure-devsecops-platform` · `azure-peering-private-endpoint` · `azure-observability-as-code` · `cloud-finops-sentinel` · `multi-region-active-active-resilience` · `zero-trust-identity-governance` · `zero-trust-kubernetes-gitops` · `supply-chain-security-sbom-cosign` · `azure-microservices-eventdriven-platform` · `azure-legacy-monolith-migration-accelerator` · `agentic-ai-terraform-reviewer` · `ai-cloud-sre-mcp-agent`
+
+### 2. Automation Labs & Monolith CI/CD (`5_Automation_Labs/` — 34 Projects)
+- **Monolith Delivery Suite (11):** `monolith-git-branching-strategy` · `monolith-sast-sonarqube-checkmarx-blackduck` · `monolith-azure-artifact-version-tagging` · `monolith-dev-environment-deployment` · `monolith-manual-approval-gate-promotion` · `monolith-qa-stage-deployment` · `monolith-functional-test-automation` · `monolith-prod-change-approval-gate` · `monolith-production-bluegreen-deployment` · `monolith-leadership-release-email-notifier` · `monolith-enterprise-end-to-end-cicd`
+- **Terraform, DevSecOps & Platform Labs (23):** `azure-gitflow-branching-delivery` · `terraform-drift-and-state-unlock-automation` · `terraform-provider-versioning-automation` · `terraform-linting-tflint-automation` · `terraform-vulnerability-scan-tfsec` · `terraform-finops-infracost-automation` · `devsecops-secret-detection-gitleaks-trufflehog` · `azure-resource-creation-email-notifier` · `azure-platform-engineering-idp` · `azure-subscription-onboarding-offboarding` · `azure-enterprise-backup-automation` · `azure-devops-pat-expiry-monitor` · `azure-devops-rbac-project-automation` · `azure-secret-expiry-escalation-helix` · `azure-spn-expiry-notifier` · `ai-agent-pr-reviewer-automation` · `cicd-pipeline-metrics-dashboard` · `git-automated-repo-provisioning` · `git-pr-weekly-analytics-reporter` · `mcp-self-healing-pipeline-agent` · `pipeline-failure-rca-servicenow` · `pipeline-timeout-parallel-guard` · `self-hosted-agent-health-reporter`
+
+### 3. Daily Engineering Journal & Automated Traffic (`6_Engineering_Journal/`)
+Automated check-ins run 3x daily (`09:00`, `14:45`, `20:15 IST`) via [`.github/workflows/daily-traffic.yml`](./.github/workflows/daily-traffic.yml) using [`6_Engineering_Journal/scripts/daily-pulse.js`](./6_Engineering_Journal/scripts/daily-pulse.js).
 
 ---
 

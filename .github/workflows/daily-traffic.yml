@@ -1,0 +1,42 @@
+name: Daily DevOps Engineering Traffic
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+    - cron: '15 9 * * *'
+    - cron: '45 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-traffic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Append Daily Note and Push
+        env:
+          PUSH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+        run: |
+          node 6_Engineering_Journal/scripts/daily-pulse.js
+          node 6_Engineering_Journal/scripts/verify-notes.js
+          git config user.name "Gunjan Kumar Gaurav"
+          git config user.email "gunjankumargaurav7@gmail.com"
+          git add 6_Engineering_Journal/notes/
+          TODAY=$(TZ='Asia/Kolkata' date +%Y-%m-%d)
+          git commit -m "Update daily DevOps engineering note (${TODAY})" || exit 0
+          git pull --rebase "https://x-access-token:${PUSH_TOKEN}@github.com/${{ github.repository }}.git" main || true
+          git push "https://x-access-token:${PUSH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main

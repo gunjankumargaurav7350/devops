@@ -1,0 +1,13 @@
+{
+  "application": "erp-monolith-core",
+  "artifactTag": "1.4.2-c0ffee1.412",
+  "productionStatus": "SUCCEEDED (Zero-Downtime Cutover)",
+  "changeTicket": "CHG0048192",
+  "sastSummary": "PASSED (0 Blockers, 0 Critical/High CVEs)",
+  "qaPassRate": "100% (42/42 Functional Cases)",
+  "approvers": [
+    "sre.lead@enterprise.local",
+    "product.owner@enterprise.local"
+  ],
+  "rollbackTag": "1.4.1-99aa112.405"
+}

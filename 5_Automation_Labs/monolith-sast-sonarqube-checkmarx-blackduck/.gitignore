@@ -1,0 +1,7 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars.local
+node_modules/
+coverage/
+.DS_Store

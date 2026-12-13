@@ -1,0 +1,22 @@
+name: Automated Repo Provisioning
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      repo_name:
+        description: 'New repository slug'
+        required: true
+        default: 'demo-service-iac'
+permissions:
+  contents: read
+jobs:
+  validate_provisioning:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dry-Run Repo Provisioning
+        shell: pwsh
+        run: ./scripts/New-StandardGitRepo.ps1 -RepoName "${{ github.event.inputs.repo_name || 'demo-service-iac' }}" -DryRun

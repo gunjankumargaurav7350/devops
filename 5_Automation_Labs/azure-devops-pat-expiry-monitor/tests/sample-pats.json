@@ -1,0 +1,4 @@
+[
+  { "displayName": "azdo-agent-pool-pat", "owner": "devops-lead", "scope": "vso.agentpools_manage", "validTo": "2026-12-12T09:00:00Z" },
+  { "displayName": "legacy-full-pat", "owner": "build-svc", "scope": "full_access", "validTo": "2027-02-01T09:00:00Z" }
+]

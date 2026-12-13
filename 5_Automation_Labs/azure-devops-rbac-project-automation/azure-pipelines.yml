@@ -1,0 +1,8 @@
+trigger:
+  branches:
+    include: [main]
+pool:
+  vmImage: 'ubuntu-latest'
+steps:
+  - pwsh: ./scripts/Sync-AzDoRbac.ps1 -MatrixPath config/rbac-matrix.example.json -DryRun
+    displayName: Validate Project & Group RBAC Matrix

@@ -1,0 +1,4 @@
+<testsuite name="MonolithFunctionalRegression" tests="42" failures="0" errors="0" skipped="0" time="18.42">
+  <testcase classname="AuthFlow" name="shouldAuthenticateEnterpriseUser" time="0.82"/>
+  <testcase classname="OrderWorkflow" name="shouldCommitMonolithTransaction" time="1.15"/>
+</testsuite>

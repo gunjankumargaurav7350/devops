@@ -1,0 +1,14 @@
+{
+  "organization": "https://dev.azure.com/contoso-cloud",
+  "projects": [
+    {
+      "name": "Azure-Platform-Core",
+      "visibility": "private",
+      "groups": [
+        { "name": "Platform-Admins", "role": "Project Administrators", "members": ["gunjan@contoso.com"] },
+        { "name": "App-Contributors", "role": "Contributors", "members": ["dev1@contoso.com", "dev2@contoso.com"] },
+        { "name": "Security-Auditors", "role": "Readers", "members": ["secops@contoso.com"] }
+      ]
+    }
+  ]
+}

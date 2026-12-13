@@ -1,0 +1,53 @@
+name: "DevSecOps Framework Validation Pipeline"
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-framework:
+    name: "Validate Policy & Pipeline Configs"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Framework Files & YAML Syntax
+        shell: pwsh
+        run: |
+          $required = @('.checkov.yml', '.tflint.hcl', 'azure-pipelines.yml', 'README.md')
+          foreach ($f in $required) {
+            if (-not (Test-Path $f)) { throw "Missing framework file: $f" }
+          }
+          Write-Output "All framework templates present."
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.14.7'
+
+      - name: Terraform Format Check (when TF files present)
+        run: |
+          if find . -name '*.tf' -print -quit | grep -q .; then
+            terraform fmt -check -recursive
+          else
+            echo "Template repository: no root .tf files to format-check."
+          fi
+
+      - name: Checkov Config Smoke Check
+        uses: bridgecrewio/checkov-action@master
+        with:
+          framework: github_actions
+          directory: .github/workflows
+          soft_fail: true

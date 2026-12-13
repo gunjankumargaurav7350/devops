@@ -1,0 +1,46 @@
+# prod-pipeline: Deploys main / approved releases to Prod VM for End Users
+trigger:
+  branches:
+    include: [main]
+
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  tf_version: '1.14.7'
+
+stages:
+  - stage: deploy_prod
+    displayName: 'prod-pipeline -> Prod VM (End Users)'
+    jobs:
+      - deployment: prod_env
+        environment: 'production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: TerraformInstaller@1
+                  inputs:
+                    terraformVersion: $(tf_version)
+                - script: |
+                    terraform -chdir=terraform init -backend=false
+                    terraform -chdir=terraform validate
+                  displayName: 'Validate Prod Infrastructure'
+                - task: AzureCLI@2
+                  displayName: 'Deploy Prod VM (Optional Service Connection)'
+                  condition: ne(variables['azureServiceConnection'], '')
+                  inputs:
+                    azureSubscription: $(azureServiceConnection)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    addSpnToEnvironment: true
+                    inlineScript: |
+                      set -e
+                      export ARM_CLIENT_ID=$servicePrincipalId
+                      export ARM_TENANT_ID=$tenantId
+                      export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+                      terraform -chdir=terraform init -input=false
+                      terraform -chdir=terraform apply -var-file=env/prod.tfvars -auto-approve

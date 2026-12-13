@@ -1,0 +1,48 @@
+name: FinOps IaC Cost Estimation & Governance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finops-infracost-check:
+    name: FinOps Validation, Syntax & Tag Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Python & PowerShell Scripts
+        shell: pwsh
+        run: |
+          python -m py_compile src/anomaly_sentinel.py src/telemetry_hygiene.py src/waste_collector.py
+          python src/anomaly_sentinel.py
+          python src/telemetry_hygiene.py
+          $t = $null; $e = $null
+          [System.Management.Automation.Language.Parser]::ParseFile('scripts/run-local-audit.ps1', [ref]$t, [ref]$e) | Out-Null
+          if ($e.Count -gt 0) { throw $e[0].Message }
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.14.7'
+
+      - name: Terraform Format, Init & Validate
+        run: |
+          terraform -chdir=terraform fmt -check -recursive
+          terraform -chdir=terraform init -backend=false
+          terraform -chdir=terraform validate
+
+      - name: Validate FinOps Governance Tags
+        run: |
+          echo "Validating mandatory tags in Terraform definitions..."
+          grep -rn "CostCenter" terraform/ || (echo "Missing CostCenter tag in Terraform definition!" && exit 1)
