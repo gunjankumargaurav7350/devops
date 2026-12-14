@@ -56,6 +56,7 @@ jobs:
 
       - name: Run TFLint (1_Terraform)
         run: |
+          mkdir -p reports
           tflint --init --config="$(pwd)/.tflint.hcl"
           tflint --chdir=1_Terraform --config="$(pwd)/.tflint.hcl" -f compact || true
 
