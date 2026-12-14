@@ -1,0 +1,154 @@
+name: OWASP DevSecOps Open-Source Security Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  secrets-gate:
+    name: Secrets (Gitleaks + TruffleHog)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks Secret Scanner (SARIF)
+        run: |
+          mkdir -p reports
+          GITLEAKS_VER=8.24.2
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks dir . --config .gitleaks.toml --report-format sarif --report-path reports/gitleaks.sarif --exit-code 0
+
+      - name: Run TruffleHog Verified Secrets Scan
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          extra_args: --only-verified
+        continue-on-error: true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owasp-secrets-reports
+          path: reports/
+          if-no-files-found: ignore
+
+  iac-security-gate:
+    name: IaC Security (Checkov, tfsec, Trivy, KICS, TFLint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: latest
+
+      - name: Run TFLint (1_Terraform)
+        run: |
+          tflint --init --config="$(pwd)/.tflint.hcl"
+          tflint --chdir=1_Terraform --config="$(pwd)/.tflint.hcl" -f compact || true
+
+      - name: Run Checkov IaC Scanner (SARIF)
+        uses: bridgecrewio/checkov-action@master
+        with:
+          directory: 1_Terraform
+          framework: terraform
+          output_format: cli,sarif
+          output_file_path: console,checkov_sarif
+          soft_fail: true
+
+      - name: Run tfsec IaC Scanner (SARIF)
+        uses: aquasecurity/tfsec-action@v1.0.3
+        with:
+          working_directory: 1_Terraform
+          format: sarif
+          out: reports/tfsec.sarif
+          soft_fail: true
+
+      - name: Run Trivy IaC Config Scanner (Terraform, K8s, Docker)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: config
+          scan-ref: .
+          format: sarif
+          output: reports/trivy-iac.sarif
+          exit-code: '0'
+
+      - name: Run Checkmarx KICS Open-Source IaC Scan
+        uses: checkmarx/kics-github-action@v2.0.0
+        with:
+          path: 1_Terraform,3_Kubernetes
+          output_path: reports
+          output_formats: sarif
+          fail_on: critical
+          ignore_on_exit: all
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owasp-iac-reports
+          path: |
+            reports/
+            checkov_sarif/
+          if-no-files-found: ignore
+
+  owasp-sast-sca-container:
+    name: OWASP SAST, CycloneDX SBOM, OSV-Scanner & Hadolint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install & Run Semgrep SAST (OWASP Top 10 & Terraform Rules)
+        run: |
+          mkdir -p reports
+          python3 -m pip install --quiet semgrep
+          semgrep scan --config p/owasp-top-ten --config p/terraform --config p/secrets --sarif --output reports/owasp-sast-semgrep.sarif --quiet . || true
+
+      - name: Generate OWASP CycloneDX SBOM (Trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: cyclonedx
+          output: reports/owasp-sbom.cdx.json
+          exit-code: '0'
+
+      - name: Run Trivy Filesystem SCA (SARIF)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: sarif
+          output: reports/owasp-sca-trivy.sarif
+          exit-code: '0'
+
+      - name: Run Google OSV-Scanner against CycloneDX SBOM & Lockfiles
+        run: |
+          OSV_VER=1.9.2
+          curl -sSfL "https://github.com/google/osv-scanner/releases/download/v${OSV_VER}/osv-scanner_linux_amd64" -o /tmp/osv-scanner
+          chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner scan --sbom=reports/owasp-sbom.cdx.json --format=sarif --output=reports/osv-scanner.sarif || true
+
+      - name: Lint Dockerfiles with Hadolint
+        run: |
+          curl -sSfL "https://github.com/hadolint/hadolint/releases/download/v2.12.0/hadolint-Linux-x86_64" -o /tmp/hadolint
+          chmod +x /tmp/hadolint
+          find . -name 'Dockerfile*' -not -path './.git/*' -exec /tmp/hadolint {} + || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owasp-sast-sca-reports
+          path: reports/
+          if-no-files-found: ignore

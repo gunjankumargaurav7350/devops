@@ -2,10 +2,6 @@ trigger:
   branches:
     include:
       - main
-  paths:
-    include:
-      - 1_Terraform/**
-      - azure-pipelines.yml
 
 pr:
   branches:
@@ -16,15 +12,15 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  tf_version: '1.9.5'
+  tf_version: '1.14.7'
   tf_dir: '$(System.DefaultWorkingDirectory)/1_Terraform'
 
 stages:
   - stage: validate
-    displayName: Validate
+    displayName: Terraform Format & Validate
     jobs:
       - job: tf_validate
-        displayName: Terraform Validate
+        displayName: Terraform & TFLint
         steps:
           - task: TerraformInstaller@1
             inputs:
@@ -34,25 +30,45 @@ stages:
               terraform fmt -check -recursive $(tf_dir)
               terraform -chdir=$(tf_dir) init -backend=false
               terraform -chdir=$(tf_dir) validate
-            displayName: Format and Validate
+              curl -sSfL https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+              tflint --init --config="$(System.DefaultWorkingDirectory)/.tflint.hcl"
+              tflint --chdir=$(tf_dir) --config="$(System.DefaultWorkingDirectory)/.tflint.hcl" -f compact || true
+            displayName: Format, Validate & TFLint
 
-  - stage: security
-    displayName: Security Scan
+  - stage: owasp_security
+    displayName: OWASP & Open-Source Security Gates
     dependsOn: validate
     jobs:
-      - job: security_scan
-        displayName: Checkov & Trivy
+      - job: secrets_sast_iac
+        displayName: Secrets, IaC, SAST, SBOM & Container Scans
         steps:
           - task: UsePythonVersion@0
             inputs:
               versionSpec: '3.11'
 
           - script: |
-              pip install --upgrade pip checkov
-              checkov -d $(tf_dir) --framework terraform --soft-fail
-            displayName: Checkov Scan
+              mkdir -p reports
+              curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+              tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+              /tmp/gitleaks dir . --config .gitleaks.toml --report-format sarif --report-path reports/gitleaks.sarif --exit-code 0
+            displayName: Gitleaks Secret Scan
 
           - script: |
+              pip install --upgrade pip checkov semgrep
+              checkov -d $(tf_dir) --framework terraform --soft-fail -o cli -o sarif --output-file-path console,reports/checkov.sarif
+              semgrep scan --config p/owasp-top-ten --config p/terraform --config p/secrets --sarif --output reports/owasp-sast-semgrep.sarif --quiet . || true
+            displayName: Checkov IaC & Semgrep OWASP SAST
+
+          - script: |
+              curl -sSfL https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
+              tfsec $(tf_dir) --format sarif --out reports/tfsec.sarif --soft-fail
               curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
-              trivy config $(tf_dir) --exit-code 0
-            displayName: Trivy Scan
+              trivy config . --format sarif --output reports/trivy-iac.sarif --exit-code 0
+              trivy fs . --format cyclonedx --output reports/owasp-sbom.cdx.json --exit-code 0
+              curl -sSfL https://github.com/google/osv-scanner/releases/download/v1.9.2/osv-scanner_linux_amd64 -o /tmp/osv-scanner && chmod +x /tmp/osv-scanner
+              /tmp/osv-scanner scan --sbom=reports/owasp-sbom.cdx.json --format=sarif --output=reports/osv-scanner.sarif || true
+            displayName: tfsec, Trivy IaC/SBOM & Google OSV-Scanner
+
+          - publish: reports
+            artifact: owasp-security-reports
+            condition: always()

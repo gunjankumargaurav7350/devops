@@ -27,7 +27,7 @@
 | **[4_Enterprise_Blueprints](./4_Enterprise_Blueprints)** | **18 Enterprise Blueprints** | Azure Landing Zone, Hub-Spoke, DevSecOps, FinOps, Zero-Trust, Observability & SRE Agents. |
 | **[5_Automation_Labs](./5_Automation_Labs)** | **34 Automation & CI/CD Labs** | 11 Monolithic App CI/CD Stages, GitFlow, State Unlock, TFLint, Infracost, Backstage IDP. |
 | **[docs/](./docs)** | **Monorepo Architecture** | [`HLD.md`](./docs/HLD.md), [`LLD.md`](./docs/LLD.md), [Architecture Diagram](./docs/architecture-monorepo-flow.svg), and [Health Status](./docs/repo-health-status.md). |
-| **[DevSecOps Framework](#devsecops--security-best-practices)** | **Security & Compliance** | Shift-Left Quality Gates (SAST, DAST, SCA, IaC), Secret Governance, CIS Benchmarks. |
+| **[DevSecOps Framework](./docs/OWASP-DEVSECOPS-SECURITY.md)** | **OWASP Security & Compliance** | Gitleaks, TruffleHog, Semgrep (OWASP Top 10), Checkov, tfsec, Trivy, KICS, OSV-Scanner, CycloneDX, Hadolint. |
 
 ![Unified Monorepo Architecture](./docs/architecture-monorepo-flow.svg)
 

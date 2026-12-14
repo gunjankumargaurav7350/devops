@@ -1,0 +1,13 @@
+directory:
+  - 1_Terraform
+  - 4_Enterprise_Blueprints
+  - 5_Automation_Labs
+framework:
+  - terraform
+  - dockerfile
+  - kubernetes
+  - github_actions
+  - azure_pipelines
+soft-fail: true
+quiet: true
+compact: true
