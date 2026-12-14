@@ -86,13 +86,14 @@ jobs:
           exit-code: '0'
 
       - name: Run Checkmarx KICS Open-Source IaC Scan
-        uses: checkmarx/kics-github-action@v2.0.0
-        with:
-          path: 1_Terraform,3_Kubernetes
-          output_path: reports
-          output_formats: sarif
-          fail_on: critical
-          ignore_on_exit: all
+        run: |
+          mkdir -p reports
+          docker run --rm -v "${{ github.workspace }}:/path" checkmarx/kics:latest scan \
+            -p /path/1_Terraform,/path/3_Kubernetes \
+            -o /path/reports \
+            --output-name kics-results \
+            --report-formats sarif \
+            --ignore-on-exit all || true
 
       - uses: actions/upload-artifact@v4
         if: always()
