@@ -55,6 +55,8 @@ jobs:
           tflint_version: latest
 
       - name: Run TFLint (1_Terraform)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p reports
           tflint --init --config="$(pwd)/.tflint.hcl"
