@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "Azure AIOps & Local Ollama LLM Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Tests local Ollama LLM inference, AIOps incident triage API, and health endpoints."
+  },
+  "item": [
+    {
+      "name": "1. AIOps Platform Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Service is healthy', function () { pm.expect(pm.response.json().status).to.eql('healthy'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{aiops_base_url}}/health",
+          "host": [
+            "{{aiops_base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Local Ollama Direct Generate (llama3.2:1b)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Ollama returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response contains model output', function () { pm.expect(pm.response.json().response).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{ollama_model}}\",\n  \"prompt\": \"Explain Azure Hub-Spoke NSG and UDR troubleshooting steps concisely.\",\n  \"stream\": false\n}"
+        },
+        "url": {
+          "raw": "{{ollama_base_url}}/api/generate",
+          "host": [
+            "{{ollama_base_url}}"
+          ],
+          "path": [
+            "api",
+            "generate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. AIOps Triage Incident (Human Approval Policy)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Triage returns 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('High risk lock enforces human approval', function () { pm.expect(pm.response.json().requires_human_approval).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"alert_title\": \"Terraform State Lock Failure\",\n  \"resource_id\": \"/subscriptions/demo/resourceGroups/rg-aiops/providers/Microsoft.Storage/storageAccounts/sttfstate\",\n  \"logs\": \"Error acquiring the state lock: blob is already leased\",\n  \"allow_live_ollama\": true\n}"
+        },
+        "url": {
+          "raw": "{{aiops_base_url}}/api/v1/triage",
+          "host": [
+            "{{aiops_base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "triage"
+          ]
+        }
+      }
+    }
+  ]
+}

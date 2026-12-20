@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars.local
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
+reports/
+checkov_sarif/

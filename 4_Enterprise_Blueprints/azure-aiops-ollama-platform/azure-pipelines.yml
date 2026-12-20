@@ -1,0 +1,24 @@
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.11'
+  - script: |
+      pip install -r src/requirements.txt
+      pytest -v tests/
+      python -m src.aiops_api --smoke
+    displayName: 'Run AIOps & Ollama Tests'
+  - pwsh: ./scripts/Test-AIOpsPlatform.ps1 -DryRun
+    displayName: 'Validate Postman, Policies, Logic Apps & Runbooks'
+  - script: |
+      terraform -chdir=terraform fmt -check -recursive
+      terraform -chdir=terraform init -backend=false
+      terraform -chdir=terraform validate
+      az bicep build --file bicep/main.bicep --stdout > /dev/null
+    displayName: 'Validate Terraform & Bicep'

@@ -24,7 +24,7 @@
 | **[2_Docker](./2_Docker)** | **Containerization** | Container Lifecycle, Dockerfile Optimization, Container Hardening, Image Scans. |
 | **[3_Kubernetes](./3_Kubernetes)** | **Cloud-Native K8s** | Pod Specs, Inter-Pod Communication, Ephemeral Storage, Declarative YAML Architecture. |
 | **[AIOps](./AIOps)** | **AI-Augmented Cloud** | FastMCP, Gemini CLI Integration, Autonomous SRE Workflows & Troubleshooting. |
-| **[4_Enterprise_Blueprints](./4_Enterprise_Blueprints)** | **18 Enterprise Blueprints** | Azure Landing Zone, Hub-Spoke, DevSecOps, FinOps, Zero-Trust, Observability & SRE Agents. |
+| **[4_Enterprise_Blueprints](./4_Enterprise_Blueprints)** | **19 Enterprise Blueprints** | Azure Landing Zone, AIOps + Ollama, Hub-Spoke, DevSecOps, FinOps, Zero-Trust & SRE Agents. |
 | **[5_Automation_Labs](./5_Automation_Labs)** | **34 Automation & CI/CD Labs** | 11 Monolithic App CI/CD Stages, GitFlow, State Unlock, TFLint, Infracost, Backstage IDP. |
 | **[docs/](./docs)** | **Monorepo Architecture** | [`HLD.md`](./docs/HLD.md), [`LLD.md`](./docs/LLD.md), [Architecture Diagram](./docs/architecture-monorepo-flow.svg), and [Health Status](./docs/repo-health-status.md). |
 | **[DevSecOps Framework](./docs/OWASP-DEVSECOPS-SECURITY.md)** | **OWASP Security & Compliance** | Gitleaks, TruffleHog, Semgrep (OWASP Top 10), Checkov, tfsec, Trivy, KICS, OSV-Scanner, CycloneDX, Hadolint. |
@@ -206,8 +206,8 @@ ACA environments use `zone_redundancy_enabled`, which spreads workloads across A
 
 ## 📦 Consolidated Projects & Labs Directory
 
-### 1. Enterprise Blueprints (`4_Enterprise_Blueprints/` — 18 Projects)
-`Azure-Landing-Zone-Terraform` · `azure-devops-enterprise-landing-zone` · `azure-terraform-enterprise-modules` · `terraform-azure-modules` · `azure-devsecops-pipeline` · `devsecops-pipeline-framework` · `enterprise-azure-devsecops-platform` · `azure-peering-private-endpoint` · `azure-observability-as-code` · `cloud-finops-sentinel` · `multi-region-active-active-resilience` · `zero-trust-identity-governance` · `zero-trust-kubernetes-gitops` · `supply-chain-security-sbom-cosign` · `azure-microservices-eventdriven-platform` · `azure-legacy-monolith-migration-accelerator` · `agentic-ai-terraform-reviewer` · `ai-cloud-sre-mcp-agent`
+### 1. Enterprise Blueprints (`4_Enterprise_Blueprints/` — 19 Projects)
+`azure-aiops-ollama-platform` · `Azure-Landing-Zone-Terraform` · `azure-devops-enterprise-landing-zone` · `azure-terraform-enterprise-modules` · `terraform-azure-modules` · `azure-devsecops-pipeline` · `devsecops-pipeline-framework` · `enterprise-azure-devsecops-platform` · `azure-peering-private-endpoint` · `azure-observability-as-code` · `cloud-finops-sentinel` · `multi-region-active-active-resilience` · `zero-trust-identity-governance` · `zero-trust-kubernetes-gitops` · `supply-chain-security-sbom-cosign` · `azure-microservices-eventdriven-platform` · `azure-legacy-monolith-migration-accelerator` · `agentic-ai-terraform-reviewer` · `ai-cloud-sre-mcp-agent`
 
 ### 2. Automation Labs & Monolith CI/CD (`5_Automation_Labs/` — 34 Projects)
 - **Monolith Delivery Suite (11):** `monolith-git-branching-strategy` · `monolith-sast-sonarqube-checkmarx-blackduck` · `monolith-azure-artifact-version-tagging` · `monolith-dev-environment-deployment` · `monolith-manual-approval-gate-promotion` · `monolith-qa-stage-deployment` · `monolith-functional-test-automation` · `monolith-prod-change-approval-gate` · `monolith-production-bluegreen-deployment` · `monolith-leadership-release-email-notifier` · `monolith-enterprise-end-to-end-cicd`

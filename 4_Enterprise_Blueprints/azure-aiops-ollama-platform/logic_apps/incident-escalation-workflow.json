@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "triggers": {
+    "When_AIOps_Triage_Requires_Approval": {
+      "type": "Request",
+      "kind": "Http",
+      "inputs": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "alert_title": {
+              "type": "string"
+            },
+            "resource_id": {
+              "type": "string"
+            },
+            "risk_level": {
+              "type": "string"
+            },
+            "recommended_runbook": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "Condition_Check_Approval": {
+      "type": "If",
+      "expression": {
+        "equals": [
+          "@triggerBody()?['risk_level']",
+          "HIGH"
+        ]
+      },
+      "actions": {
+        "Send_Approval_Email_To_OnCall": {
+          "type": "ApiConnection",
+          "inputs": {
+            "method": "post",
+            "body": {
+              "Subject": "AIOps Human Approval Required",
+              "Importance": "High"
+            }
+          }
+        }
+      }
+    }
+  }
+}
