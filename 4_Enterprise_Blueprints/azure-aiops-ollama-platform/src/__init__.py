@@ -1,1 +1,1 @@
-"""Azure AIOps Local Ollama Triage & Remediation Platform."""
+"""Azure AIOps Ollama Engine package."""

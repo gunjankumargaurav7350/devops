@@ -23,9 +23,9 @@ jobs:
       - name: Run Python Unit & API Tests
         run: |
           pip install -r src/requirements.txt
-          pytest -v tests/
+          python -m pytest -v tests/
           python -m src.aiops_api --smoke
-          python functions/function_app.py
+          PYTHONPATH=. python functions/function_app.py
 
       - name: Validate Postman, Policies, Logic Apps & PowerShell
         shell: pwsh
